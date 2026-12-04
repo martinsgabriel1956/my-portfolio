@@ -135,6 +135,25 @@ Acesse [http://localhost:3000](http://localhost:3000) no seu navegador.
 - `npm run db:migrate` - Executa migrações do banco de dados
 - `npm run db:push` - Sincroniza schema com o banco de dados
 - `npm run db:studio` - Abre Drizzle Studio (interface visual do banco)
+- `npm run upload -- <arquivo> [chave]` - Envia um arquivo para o Cloudflare R2 e imprime a URL pública (para usar em `image_url`, por exemplo)
+
+### Upload para o Cloudflare R2
+
+O upload roda localmente, com as credenciais do seu `.env`. Não existe rota pública de upload. Crie um token de API do R2 com permissão de escrita no bucket e adicione ao `.env`:
+
+```env
+R2_ACCOUNT_ID=id_da_conta_cloudflare
+R2_ACCESS_KEY_ID=access_key_do_token_r2
+R2_SECRET_ACCESS_KEY=secret_do_token_r2
+R2_BUCKET=nome_do_bucket
+R2_PUBLIC_URL=https://pub-xxxx.r2.dev   # opcional: domínio público do bucket
+```
+
+```bash
+npm run upload -- ./capa.png projetos/capa.png
+```
+
+Se a chave for omitida, o arquivo vai com o próprio nome. Uma chave que já existe é sobrescrita.
 
 ## 📝 Seções do Portfólio
 
